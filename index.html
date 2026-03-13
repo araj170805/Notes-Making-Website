@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noted — Your Personal Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="logo-mark">N</span>
+        <span class="logo-text">noted.</span>
+      </div>
+      <div class="topbar-center">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search notes…" autocomplete="off" />
+          <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="darkModeToggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <p class="sidebar-label">Filter</p>
+          <ul class="filter-list" id="categoryFilter">
+            <li class="filter-item active" data-cat="all">
+              <span class="filter-dot" style="background: var(--accent)"></span>All Notes
+            </li>
+            <li class="filter-item" data-cat="personal">
+              <span class="filter-dot" style="background: #f472b6"></span>Personal
+            </li>
+            <li class="filter-item" data-cat="study">
+              <span class="filter-dot" style="background: #60a5fa"></span>Study
+            </li>
+            <li class="filter-item" data-cat="work">
+              <span class="filter-dot" style="background: #34d399"></span>Work
+            </li>
+            <li class="filter-item" data-cat="ideas">
+              <span class="filter-dot" style="background: #fbbf24"></span>Ideas
+            </li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-label">Sort By</p>
+          <select class="sort-select" id="sortSelect">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="alpha">Alphabetical</option>
+          </select>
+        </div>
+        <div class="sidebar-stats" id="sidebarStats">
+          <span id="totalCount">0</span> notes total
+        </div>
+      </aside>
+
+      <section class="notes-area">
+        <div class="notes-header">
+          <h1 class="notes-heading" id="notesHeading">All Notes</h1>
+          <span class="page-indicator" id="pageIndicator"></span>
+        </div>
+
+        <div class="notes-grid" id="notesGrid"></div>
+
+        <div class="empty-state" id="emptyState">
+          <p class="empty-title">No notes available.</p>
+          <p class="empty-sub">Start by creating your first note.</p>
+        </div>
+
+        <div class="pagination" id="pagination">
+          <button class="page-btn" id="prevBtn" disabled>← Prev</button>
+          <div class="page-dots" id="pageDots"></div>
+          <button class="page-btn" id="nextBtn" disabled>Next →</button>
+        </div>
+      </section>
+
+    </main>
+
+    <button class="fab" id="fabAdd" aria-label="Add new note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">New Note</h2>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label" for="noteTitle">Title <span class="optional">(optional)</span></label>
+          <input type="text" id="noteTitle" class="field-input" placeholder="Give your note a title…" maxlength="80" autocomplete="off" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="noteContent">Content</label>
+          <textarea id="noteContent" class="field-textarea" placeholder="Write something…" maxlength="1000"></textarea>
+          <div class="char-counter"><span id="charCount">0</span> / 1000</div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="noteCategory">Category</label>
+          <div class="select-wrap">
+            <select id="noteCategory" class="field-select">
+              <option value="personal">Personal</option>
+              <option value="study">Study</option>
+              <option value="work">Work</option>
+              <option value="ideas">Ideas</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="modalCancel">Cancel</button>
+        <button class="btn-primary" id="modalSave">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
